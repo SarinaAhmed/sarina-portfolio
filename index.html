@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sarina Ahmed - Brand Marketing Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--cream:#f5f2ed;--white:#fff;--ink:#1c1c1e;--ink-mid:#3d3d3f;--ink-lt:#6b6b70;--slate:#3a5a78;--slate-lt:#5a7fa0;--slate-bg:#eef3f8;--rule:#d4cfc8;--gold:#b5894a;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--ink);line-height:1.7;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:var(--rule);border-radius:2px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(245,242,237,.93);backdrop-filter:blur(16px);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;padding:0 6%;height:60px;}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--ink);text-decoration:none;}
+.nav-brand span{color:var(--slate);}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-size:.75rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-lt);text-decoration:none;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:1px;background:var(--slate);transition:width .25s;}
+.nav-links a:hover{color:var(--slate);}
+.nav-links a:hover::after{width:100%;}
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 400px;align-items:center;padding:100px 6% 60px;gap:4rem;}
+.hero-kicker{display:inline-flex;align-items:center;gap:.6rem;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--slate);margin-bottom:1.8rem;opacity:0;animation:riseIn .7s .1s ease forwards;}
+.hero-kicker::before{content:'';width:28px;height:1px;background:var(--slate);}
+h1.hero-name{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.2rem);font-weight:700;line-height:1.05;color:var(--ink);margin-bottom:.6rem;opacity:0;animation:riseIn .7s .2s ease forwards;}
+h1.hero-name em{font-style:italic;color:var(--slate);}
+.hero-tagline{font-family:'Playfair Display',serif;font-size:clamp(.95rem,1.8vw,1.2rem);font-style:italic;color:var(--ink-lt);margin-bottom:2rem;opacity:0;animation:riseIn .7s .3s ease forwards;}
+.hero-desc{font-size:1rem;font-weight:300;color:var(--ink-mid);line-height:1.85;max-width:500px;margin-bottom:2.5rem;opacity:0;animation:riseIn .7s .4s ease forwards;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:riseIn .7s .5s ease forwards;}
+.btn{display:inline-block;text-decoration:none;padding:.75rem 1.8rem;border-radius:2px;font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:all .2s;}
+.btn-dark{background:var(--ink);color:var(--cream);}
+.btn-dark:hover{background:var(--slate);}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--rule);}
+.btn-ghost:hover{border-color:var(--slate);color:var(--slate);}
+.hero-right{display:flex;flex-direction:column;gap:1rem;opacity:0;animation:riseIn .8s .55s ease forwards;}
+.stat-card{background:var(--white);border:1px solid var(--rule);border-radius:3px;padding:1.4rem 1.6rem;transition:border-color .25s,transform .25s;}
+.stat-card:hover{border-color:var(--slate);transform:translateX(4px);}
+.stat-n{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:700;color:var(--slate);line-height:1;margin-bottom:.3rem;}
+.stat-l{font-size:.82rem;color:var(--ink-lt);font-weight:300;}
+.section{padding:6rem 6%;}
+.section-alt{background:var(--white);}
+.section-dark{background:var(--ink);}
+.label{display:inline-flex;align-items:center;gap:.5rem;font-size:.7rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--slate);margin-bottom:.8rem;}
+.label::before{content:'';width:20px;height:1px;background:var(--slate);}
+h2.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:600;line-height:1.2;color:var(--ink);margin-bottom:1rem;}
+.section-dark h2.section-title{color:var(--cream);}
+.section-lead{font-size:.97rem;color:var(--ink-lt);max-width:520px;font-weight:300;margin-bottom:3.5rem;line-height:1.8;}
+.section-dark .section-lead{color:rgba(245,242,237,.45);}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start;}
+.about-body p{font-size:.97rem;color:var(--ink-mid);font-weight:300;line-height:1.9;margin-bottom:1.2rem;}
+.about-body p strong{color:var(--ink);font-weight:600;}
+.pull-quote{border-left:2px solid var(--slate);padding:1rem 1.5rem;margin:2rem 0;background:var(--slate-bg);border-radius:0 3px 3px 0;}
+.pull-quote p{font-family:'Playfair Display',serif;font-style:italic;font-size:1.05rem!important;color:var(--slate)!important;margin:0!important;line-height:1.6!important;}
+.pull-quote cite{display:block;margin-top:.5rem;font-size:.75rem;color:var(--ink-lt);font-style:normal;letter-spacing:.05em;}
+.about-aside{display:flex;flex-direction:column;gap:1.25rem;}
+.aside-card{background:var(--cream);border:1px solid var(--rule);border-radius:3px;padding:1.4rem;}
+.aside-card h4{font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--slate);margin-bottom:.7rem;}
+.aside-card p{font-size:.88rem;color:var(--ink-mid);font-weight:300;line-height:1.65;}
+.pill-group{display:flex;flex-wrap:wrap;gap:.45rem;}
+.pill{font-size:.73rem;padding:.28rem .7rem;border-radius:2px;font-weight:500;}
+.pill-dark{background:var(--ink);color:rgba(245,242,237,.8);}
+.pill-slate{background:var(--slate);color:#fff;}
+.pill-outline{border:1px solid var(--rule);color:var(--ink-mid);background:transparent;}
+.exp-grid{display:grid;grid-template-columns:180px 1fr;gap:0 3rem;}
+.exp-nav{position:sticky;top:80px;align-self:start;}
+.exp-nav-item{display:block;padding:.6rem 0 .6rem 1rem;font-size:.78rem;font-weight:500;color:var(--ink-lt);text-decoration:none;border-left:2px solid var(--rule);transition:all .2s;}
+.exp-nav-item:hover,.exp-nav-item.active{color:var(--slate);border-left-color:var(--slate);}
+.exp-entries{display:flex;flex-direction:column;}
+.exp-entry{padding:2.5rem 0;border-bottom:1px solid var(--rule);}
+.exp-entry:first-child{padding-top:0;}
+.exp-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:.25rem;}
+.exp-title{font-size:1rem;font-weight:600;color:var(--ink);}
+.exp-date{font-size:.73rem;font-weight:600;letter-spacing:.06em;color:var(--slate);background:var(--slate-bg);padding:.2rem .65rem;border-radius:2px;white-space:nowrap;}
+.exp-co{font-size:.85rem;font-weight:500;color:var(--slate);margin-bottom:1rem;}
+.exp-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.67rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:var(--gold);padding:.22rem .6rem;border-radius:2px;margin-bottom:.9rem;border:1px solid rgba(181,137,74,.3);}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:.55rem;}
+.exp-bullets li{font-size:.9rem;color:var(--ink-mid);font-weight:300;padding-left:1.2rem;position:relative;line-height:1.7;}
+.exp-bullets li::before{content:'';position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--slate);opacity:.5;}
+.exp-bullets li strong{color:var(--ink);font-weight:600;}
+.cases-list{display:flex;flex-direction:column;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:3px;overflow:hidden;}
+.case-item{background:var(--white);display:grid;grid-template-columns:72px 1fr auto;gap:0 2rem;align-items:start;padding:2.2rem 2rem;transition:background .2s;}
+.case-item:hover{background:var(--cream);}
+.case-num{font-family:'Playfair Display',serif;font-size:2.3rem;font-weight:700;color:var(--rule);line-height:1;padding-top:.1rem;user-select:none;}
+.case-co{font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--slate);margin-bottom:.4rem;}
+.case-title{font-size:1.03rem;font-weight:600;color:var(--ink);margin-bottom:.6rem;}
+.case-desc{font-size:.88rem;color:var(--ink-lt);font-weight:300;line-height:1.75;margin-bottom:1rem;}
+.case-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+.case-tag{font-size:.7rem;padding:.22rem .6rem;border:1px solid var(--rule);border-radius:2px;color:var(--ink-lt);font-weight:400;}
+.case-tag.hl{border-color:var(--slate);color:var(--slate);font-weight:500;}
+.case-link{display:inline-flex;align-items:center;gap:.3rem;font-size:.73rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);text-decoration:none;white-space:nowrap;transition:gap .2s;padding-top:.2rem;}
+.case-link:hover{gap:.55rem;}
+.case-link::after{content:'&#x2197;';font-size:.8em;}
+.achievement-strip{display:flex;gap:.75rem;margin-top:1rem;flex-wrap:wrap;}
+.ach{display:flex;align-items:center;gap:.5rem;background:var(--ink);padding:.45rem .9rem;border-radius:2px;border:1px solid rgba(181,137,74,.25);}
+.ach-icon{font-size:.85rem;}
+.ach-text{font-size:.72rem;color:var(--gold);font-weight:600;letter-spacing:.04em;}
+.skills-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(245,242,237,.07);border:1px solid rgba(245,242,237,.09);border-radius:3px;overflow:hidden;}
+.skill-col{padding:2rem 1.8rem;background:rgba(245,242,237,.03);transition:background .2s;}
+.skill-col:hover{background:rgba(245,242,237,.06);}
+.skill-col-icon{font-size:1.3rem;margin-bottom:.8rem;}
+.skill-col-title{font-size:.7rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.2rem;}
+.skill-list{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.skill-list li{font-size:.87rem;color:rgba(245,242,237,.6);font-weight:300;}
+.skill-list li::before{content:'-- ';color:rgba(181,137,74,.45);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
+.contact-note{font-family:'Playfair Display',serif;font-size:clamp(1.5rem,2.5vw,2rem);font-weight:600;line-height:1.4;color:var(--ink);margin-bottom:1.5rem;}
+.contact-note em{font-style:italic;color:var(--slate);}
+.contact-sub{font-size:.92rem;color:var(--ink-lt);font-weight:300;line-height:1.8;margin-bottom:2rem;}
+.contact-items{display:flex;flex-direction:column;gap:.85rem;}
+.contact-row{display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;background:var(--cream);border:1px solid var(--rule);border-radius:3px;transition:border-color .2s;}
+.contact-row:hover{border-color:var(--slate);}
+.contact-ico{width:32px;height:32px;flex-shrink:0;background:var(--slate);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:.85rem;}
+.contact-row-text h5{font-size:.67rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-lt);margin-bottom:.15rem;}
+.contact-row-text a,.contact-row-text p{font-size:.88rem;color:var(--ink);font-weight:500;text-decoration:none;}
+.contact-row-text a:hover{color:var(--slate);}
+footer{background:var(--ink);padding:1.75rem 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1rem;font-weight:600;color:rgba(245,242,237,.35);}
+.footer-brand span{color:var(--slate-lt);}
+footer p{font-size:.78rem;color:rgba(245,242,237,.22);}
+@keyframes riseIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+@media(max-width:1024px){#hero{grid-template-columns:1fr;padding-top:120px;}.hero-right{flex-direction:row;flex-wrap:wrap;}.stat-card{flex:1;min-width:150px;}.about-grid{grid-template-columns:1fr;gap:3rem;}.exp-grid{grid-template-columns:1fr;}.exp-nav{display:none;}.skills-cols{grid-template-columns:1fr 1fr;}.contact-grid{grid-template-columns:1fr;}}
+@media(max-width:700px){.nav-links{display:none;}.section{padding:4rem 5%;}.case-item{grid-template-columns:1fr;}.case-num{display:none;}.skills-cols{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#hero" class="nav-brand">Sarina <span>Ahmed</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Case Studies</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div>
+    <div class="hero-kicker">Brand Marketing Manager</div>
+    <h1 class="hero-name">Sarina<br/><em>Ahmed</em></h1>
+    <p class="hero-tagline">Weaving Stories That Brands Remember</p>
+    <p class="hero-desc">I'm a marketer who can take on any part of your marketing — website, content, SEO, paid ads, social media, PR, and everything in between. What makes me different is how I build brands: through stories that leave a lasting impression, long after trends and algorithms have moved on.</p>
+    <div class="hero-actions">
+      <a href="#work" class="btn btn-dark">View My Work</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-card"><div class="stat-n">4+</div><div class="stat-l">Years across brand, content, SEO &amp; paid marketing</div></div>
+    <div class="stat-card"><div class="stat-n">24+</div><div class="stat-l">International markets managed for NIVEA globally</div></div>
+    <div class="stat-card"><div class="stat-n">100+</div><div class="stat-l">Articles published across North American markets</div></div>
+    <div class="stat-card"><div class="stat-n">3</div><div class="stat-l">AI platforms optimised for brand visibility &amp; citations</div></div>
+  </div>
+</section>
+
+<section id="about" class="section section-alt">
+  <div class="label">About Me</div>
+  <h2 class="section-title">Engineer turned<br/>Storyteller</h2>
+  <div class="about-grid">
+    <div class="about-body">
+      <p>I started out studying electrical engineering — but I was always a <strong>writer at heart</strong>. During college, I landed a job as a content writer and never looked back. From there I got swept away in the world of marketing: social media, design, email marketing, PR, SEO, paid ads, and so much more.</p>
+      <p>Today I work at the intersection of <strong>brand storytelling and technical marketing</strong>. I've managed global websites, built content strategies from zero, run paid campaigns, and most recently started building brand presence in the emerging world of <strong>AI-powered search</strong> — a space I'm genuinely obsessed with.</p>
+      <p>What drives me is the variety. I love discovering new tools, picking up new skills, and working on projects that challenge me. Right now, that means <strong>AI workflow automation</strong> — using Claude Code to make day-to-day marketing faster and smarter.</p>
+      <div class="pull-quote">
+        <p>"Anything that can go wrong will go wrong — so you plan, adapt, and keep moving anyway."</p>
+        <cite>Murphy's Law &amp; Sarina's personal philosophy</cite>
+      </div>
+      <p>Outside work I'm an avid reader with a growing book collection, and I have a deep love for history — especially the history of whatever city I happen to be living in. I also write, cook, and draw when I'm not thinking about marketing.</p>
+    </div>
+    <div class="about-aside">
+      <div class="aside-card"><h4>Currently</h4><p><strong>Associate Brand Marketing Manager</strong> at Rezo AI, Noida — sole brand marketer handling SEO, GEO strategy, website revamps, and Google Ads.</p></div>
+      <div class="aside-card"><h4>Education</h4><p>B.Tech — Electrical &amp; Electronics Engineering<br/>Excel Group Institutions, Chennai &middot; CGPA 8.1</p></div>
+      <div class="aside-card"><h4>Open To</h4><p>Remote roles globally &middot; Willing to relocate &middot; Open to stable companies with strong growth opportunities</p></div>
+      <div class="aside-card"><h4>Core Skills</h4>
+        <div class="pill-group">
+          <span class="pill pill-slate">Content Writing</span>
+          <span class="pill pill-slate">SEO</span>
+          <span class="pill pill-slate">Website Management</span>
+          <span class="pill pill-dark">GEO / AI Visibility</span>
+          <span class="pill pill-dark">Claude Code</span>
+          <span class="pill pill-outline">Google Ads</span>
+          <span class="pill pill-outline">Global Brand Mgmt</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section">
+  <div class="label">Work Experience</div>
+  <h2 class="section-title">Where I've Worked</h2>
+  <p class="section-lead">Four years, three companies — a global consumer brand, an AI startup, and a fast-scaling edtech platform.</p>
+  <div class="exp-grid">
+    <nav class="exp-nav">
+      <a href="#exp1" class="exp-nav-item active">Rezo AI</a>
+      <a href="#exp2" class="exp-nav-item">IRIS / NIVEA</a>
+      <a href="#exp3" class="exp-nav-item">PrepInsta Digital</a>
+      <a href="#exp4" class="exp-nav-item">PrepInsta Content</a>
+    </nav>
+    <div class="exp-entries">
+      <div class="exp-entry reveal" id="exp1">
+        <div class="exp-meta"><span class="exp-title">Associate Brand Marketing Manager</span><span class="exp-date">Sep 2025 – Present</span></div>
+        <div class="exp-co">Rezo AI &middot; Noida, India</div>
+        <div class="exp-badge">&#x26A1; AI-First Role</div>
+        <ul class="exp-bullets">
+          <li><strong>Sole brand marketer</strong> — owning everything from ideation and content writing to SEO, page design, and Google Ads.</li>
+          <li><strong>GEO Strategy:</strong> Built AI visibility from scratch — updated AI crawlers, created content targeting AI-sourced queries, and secured citations on ChatGPT, Perplexity AI, and Google AI Overview. Building further mentions via Reddit and Medium.</li>
+          <li><strong>Website Revamp:</strong> Inherited a legacy Webflow codebase nobody wanted to touch — methodically fixed it, made all pages mobile-friendly, and revamped the site to industry standards.</li>
+          <li>Used <strong>Claude Code</strong> extensively to automate content workflows and generate mobile-friendly code at scale.</li>
+          <li>Managed Google Ads end-to-end: keyword research, ad copy, bid optimisation, and lead generation.</li>
+          <li>Grew the LinkedIn company page through a consistent editorial calendar, driving measurable follower and engagement growth.</li>
+        </ul>
+      </div>
+      <div class="exp-entry reveal" id="exp2">
+        <div class="exp-meta"><span class="exp-title">Marketing Executive — NIVEA Global Account</span><span class="exp-date">Jun 2024 – Aug 2025</span></div>
+        <div class="exp-co">IRIS Worldwide &middot; Gurgaon, India</div>
+        <ul class="exp-bullets">
+          <li>Managed <strong>NIVEA's content across 24 international markets</strong> — Europe, North America, and Emerging Markets (UAE, Latin America).</li>
+          <li>Localised content from writers for each market: product links, article links, and market-specific details, readied for developers to push live.</li>
+          <li>Managed <strong>paid advertising</strong> across markets — keyword research, ad copy writing, and Google Ads campaign setup.</li>
+          <li>Maintained technical SEO across all market websites, keeping pages performant and issue-free.</li>
+          <li>Delivered consistently under tight agency deadlines, pushing 24 simultaneous content versions across regions.</li>
+        </ul>
+      </div>
+      <div class="exp-entry reveal" id="exp3">
+        <div class="exp-meta"><span class="exp-title">Digital Marketing Executive</span><span class="exp-date">Aug 2022 – May 2024</span></div>
+        <div class="exp-co">PrepInsta &middot; Noida, India</div>
+        <ul class="exp-bullets">
+          <li>Implemented full-funnel SEO — keyword research, meta tags, URL structure, internal linking, header optimisation — driving consistent organic traffic growth.</li>
+          <li>Managed <strong>LinkedIn presence for 3 co-founders</strong>, building their personal brands alongside the company's.</li>
+          <li>Ran B2C and B2B email and WhatsApp marketing campaigns to grow audience and build strategic partnerships.</li>
+          <li>Handled paid PR, securing <strong>Forbes India &amp; Forbes Asia 30 Under 30 listings</strong> for the founders and winning the MSME Best EdTech Startup Award 2023.</li>
+          <li>Managed influencer marketing campaigns and SEM campaigns, improving ROI through A/B testing.</li>
+        </ul>
+      </div>
+      <div class="exp-entry reveal" id="exp4">
+        <div class="exp-meta"><span class="exp-title">Content Developer</span><span class="exp-date">Sep 2021 – Aug 2022</span></div>
+        <div class="exp-co">PrepInsta &middot; Noida, India</div>
+        <ul class="exp-bullets">
+          <li>Built the <strong>Interview Preparation hub entirely from scratch</strong> — the first major project of my career. Designed page layouts, wrote content, conducted keyword research, and structured the entire section.</li>
+          <li>Created audience-centric blog and social media content tailored to student and job-seeker personas.</li>
+          <li>Managed end-to-end content launches — planning, production, execution, and post-campaign analysis.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="section section-alt">
+  <div class="label">Case Studies</div>
+  <h2 class="section-title">Selected Work</h2>
+  <p class="section-lead">Real projects, real brands — from a global consumer giant to an AI-native startup to edtech.</p>
+  <div class="cases-list">
+    <div class="case-item reveal">
+      <div class="case-num">01</div>
+      <div>
+        <div class="case-co">Rezo AI</div>
+        <div class="case-title">Rebuilding a Legacy Website &amp; Pioneering AI Visibility</div>
+        <p class="case-desc">Joined as the sole brand marketer and inherited a Webflow website built on legacy code nobody wanted to touch. Methodically fixed the codebase, made pages mobile-friendly, and revamped the site to industry standards — while simultaneously building a GEO strategy from scratch. Secured brand citations on ChatGPT, Perplexity AI, and Google AI Overview through targeted content and external mention campaigns on Reddit and Medium. Used Claude Code throughout to automate workflows at scale.</p>
+        <div class="case-tags"><span class="case-tag hl">GEO / AI Visibility</span><span class="case-tag hl">Website Revamp</span><span class="case-tag">Webflow</span><span class="case-tag">Claude Code</span><span class="case-tag">Google Ads</span><span class="case-tag">SEO</span></div>
+      </div>
+      <a href="https://www.rezo.ai/" target="_blank" class="case-link">Visit Site</a>
+    </div>
+    <div class="case-item reveal">
+      <div class="case-num">02</div>
+      <div>
+        <div class="case-co">NIVEA — 24 International Markets</div>
+        <div class="case-title">Global Content Management at Scale</div>
+        <p class="case-desc">Managed NIVEA's digital content across 24 international markets — Europe, North America, and Emerging Markets. The core challenge was volume: pushing 24 localised versions of the same content simultaneously, each adapted with market-specific links and legal approvals, all under tight agency deadlines. Also ran paid advertising and maintained technical SEO across all markets using Sitecore, SEMrush, and Google Ads.</p>
+        <div class="case-tags"><span class="case-tag hl">24 Markets</span><span class="case-tag hl">Content Localisation</span><span class="case-tag">Sitecore CMS</span><span class="case-tag">Technical SEO</span><span class="case-tag">Google Ads</span><span class="case-tag">SEMrush</span></div>
+      </div>
+      <a href="https://www.nivea.co.uk/" target="_blank" class="case-link">Visit Site</a>
+    </div>
+    <div class="case-item reveal">
+      <div class="case-num">03</div>
+      <div>
+        <div class="case-co">NIVEA North America</div>
+        <div class="case-title">Complete Market Revamp — US, Canada EN &amp; Canada FR</div>
+        <p class="case-desc">Led the complete revamp of NIVEA's North American digital presence across three sites: NIVEA USA, NIVEA Canada (English), and NIVEA Canada (French). Added new blog and product pages, spearheaded product launch campaigns, and navigated a stricter US legal approval process. Published over 100 articles across these markets. The French Canadian market added an extra challenge: coordinating translations and verifying accuracy without being a French speaker.</p>
+        <div class="case-tags"><span class="case-tag hl">100+ Articles</span><span class="case-tag hl">3 Market Sites</span><span class="case-tag">EN + FR Content</span><span class="case-tag">Legal Coordination</span><span class="case-tag">Blog Strategy</span></div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:.9rem;">
+          <a href="https://www.niveausa.com/" target="_blank" class="case-link">NIVEA USA</a>
+          <a href="https://www.nivea.ca/en-ca/" target="_blank" class="case-link">NIVEA CA (EN)</a>
+          <a href="https://www.nivea.ca/fr-ca/" target="_blank" class="case-link">NIVEA CA (FR)</a>
+        </div>
+      </div>
+      <div></div>
+    </div>
+    <div class="case-item reveal">
+      <div class="case-num">04</div>
+      <div>
+        <div class="case-co">PrepInsta</div>
+        <div class="case-title">Building an Interview Prep Hub from Zero — and a #1 Ranking</div>
+        <p class="case-desc">My first big project: PrepInsta had no interview preparation section, so I built it entirely from scratch — page designs, content architecture, keyword research, and copywriting. Strategy focused on high-volume, high-competition keywords using purely organic content, achieving a #1 Google ranking for a keyword with 10,000 monthly searches. The section became a new product for the sales team to pitch. I also ran the PR that got the founders listed in Forbes India and Forbes Asia 30 Under 30, and won the MSME Best EdTech Startup Award 2023.</p>
+        <div class="case-tags"><span class="case-tag hl">#1 Ranking · 10k Searches/mo</span><span class="case-tag hl">Built from Scratch</span><span class="case-tag">Content Architecture</span><span class="case-tag">Page Design</span><span class="case-tag">Organic SEO</span></div>
+        <div class="achievement-strip">
+          <div class="ach"><span class="ach-icon">&#x1F3C6;</span><span class="ach-text">Forbes India &amp; Asia — 30 Under 30</span></div>
+          <div class="ach"><span class="ach-icon">&#x1F947;</span><span class="ach-text">MSME Best EdTech Startup 2023</span></div>
+        </div>
+      </div>
+      <a href="https://prepinsta.com/interview-preparation/" target="_blank" class="case-link">Visit Site</a>
+    </div>
+    <div class="case-item reveal">
+      <div class="case-num">05</div>
+      <div>
+        <div class="case-co">Stonegate Group · IRIS Worldwide</div>
+        <div class="case-title">Local Digital Presence for a UK Hospitality Group</div>
+        <p class="case-desc">Alongside the NIVEA account, helped Stonegate — one of the UK's largest pub and club operators — with creating webpages and setting up Google My Business profiles across all clubs in the group. A focused exercise in local SEO and multi-location digital presence management at scale.</p>
+        <div class="case-tags"><span class="case-tag hl">Local SEO</span><span class="case-tag">Google My Business</span><span class="case-tag">Multi-location</span><span class="case-tag">Web Pages</span></div>
+      </div>
+      <a href="https://www.stonegategroup.co.uk/" target="_blank" class="case-link">Visit Site</a>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section section-dark">
+  <div class="label" style="color:var(--gold);">Skills &amp; Tools</div>
+  <h2 class="section-title">My Toolkit</h2>
+  <p class="section-lead">Storytelling, technical SEO, AI-native practices, and hands-on web skills — all under one roof.</p>
+  <div class="skills-cols">
+    <div class="skill-col reveal"><div class="skill-col-icon">&#x26A1;</div><div class="skill-col-title">AI &amp; Emerging Search</div><ul class="skill-list"><li>Generative Engine Optimisation (GEO)</li><li>ChatGPT / Perplexity Citations</li><li>Google AI Overview Strategy</li><li>Claude / Claude Code</li><li>AI Content Automation</li><li>Workflow Automation</li></ul></div>
+    <div class="skill-col reveal"><div class="skill-col-icon">&#x270D;</div><div class="skill-col-title">Content &amp; Brand</div><ul class="skill-list"><li>Content Writing &amp; Copywriting</li><li>Brand Strategy &amp; Storytelling</li><li>Social Media Management</li><li>Email &amp; WhatsApp Marketing</li><li>Influencer Marketing</li><li>PR &amp; Media Relations</li></ul></div>
+    <div class="skill-col reveal"><div class="skill-col-icon">&#x1F50D;</div><div class="skill-col-title">SEO &amp; Performance</div><ul class="skill-list"><li>Technical SEO Audits</li><li>Keyword Research &amp; Strategy</li><li>On-Page &amp; Off-Page SEO</li><li>SEMrush &middot; Surfer SEO</li><li>Google Search Console</li><li>Bing Webmaster Tools</li></ul></div>
+    <div class="skill-col reveal"><div class="skill-col-icon">&#x1F4E3;</div><div class="skill-col-title">Paid &amp; Performance</div><ul class="skill-list"><li>Google Ads (Search &amp; Display)</li><li>Meta Ads</li><li>SEM Campaign Management</li><li>A/B Testing &amp; Optimisation</li><li>Lead Generation</li><li>Google Analytics</li></ul></div>
+    <div class="skill-col reveal"><div class="skill-col-icon">&#x1F310;</div><div class="skill-col-title">Web &amp; CMS</div><ul class="skill-list"><li>WordPress &middot; Webflow &middot; Sitecore</li><li>Website Revamps &amp; CRO</li><li>Content Localisation at Scale</li><li>HTML / CSS (Marketer Level)</li><li>Page Speed Optimisation</li><li>Nanobanana &middot; Notion</li></ul></div>
+    <div class="skill-col reveal"><div class="skill-col-icon">&#x1F3A8;</div><div class="skill-col-title">Design &amp; Creative</div><ul class="skill-list"><li>Canva &middot; Adobe XD &middot; Figma</li><li>Page Layout &amp; UX Design</li><li>Visual Content Creation</li><li>Blog &amp; Landing Page Design</li><li>MS Office Suite</li><li>Currently: AI design tools</li></ul></div>
+  </div>
+</section>
+
+<section id="contact" class="section section-alt">
+  <div class="label">Contact</div>
+  <div class="contact-grid">
+    <div>
+      <p class="contact-note">Let's build something <em>worth remembering</em> together.</p>
+      <p class="contact-sub">I'm open to full-time roles, remote opportunities, and collaborations across brand marketing, content strategy, and AI-driven growth. Willing to relocate. If you're building something interesting, I'd love to hear about it.</p>
+      <a href="mailto:sarinaahmedd@gmail.com" class="btn btn-dark">Send me an email &rarr;</a>
+    </div>
+    <div class="contact-items">
+      <div class="contact-row"><div class="contact-ico">&#x2709;</div><div class="contact-row-text"><h5>Email</h5><a href="mailto:sarinaahmedd@gmail.com">sarinaahmedd@gmail.com</a></div></div>
+      <div class="contact-row"><div class="contact-ico">&#x1F4F1;</div><div class="contact-row-text"><h5>Phone</h5><a href="tel:+918428395392">+91 8428395392</a></div></div>
+      <div class="contact-row"><div class="contact-ico">&#x1F517;</div><div class="contact-row-text"><h5>LinkedIn</h5><a href="https://www.linkedin.com/in/sarina-ahmed/" target="_blank">linkedin.com/in/sarina-ahmed</a></div></div>
+      <div class="contact-row"><div class="contact-ico">&#x1F4CD;</div><div class="contact-row-text"><h5>Location</h5><p>Delhi NCR, India &middot; Open to Remote &middot; Willing to Relocate</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Sarina <span>Ahmed</span></div>
+  <p>&copy; 2026 &middot; Brand Marketing Manager &middot; Delhi NCR, India</p>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), e.target.dataset.delay || 0);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.dataset.delay = (i % 5) * 70;
+  obs.observe(el);
+});
+const expLinks = document.querySelectorAll('.exp-nav-item');
+const expObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      expLinks.forEach(l => l.classList.remove('active'));
+      const lnk = document.querySelector('.exp-nav-item[href="#' + e.target.id + '"]');
+      if (lnk) lnk.classList.add('active');
+    }
+  });
+}, { rootMargin: '-35% 0px -35% 0px' });
+document.querySelectorAll('.exp-entry').forEach(el => expObs.observe(el));
+</script>
+</body>
+</html>
